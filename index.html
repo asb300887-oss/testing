@@ -3,61 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة سيرفر روبلوكس الموحدة</title>
+    <title>بوابة روبلوكس الاحترافية</title>
     <style>
+        /* إعدادات وتصفير الصفحة */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
-            background: radial-gradient(circle at center, #10141d 0%, #07090e 100%);
+            background: linear-gradient(135deg, #0f111a 0%, #07080c 100%);
             color: #ffffff;
             min-height: 100vh;
-            padding-top: 100px; /* مسافة عشان القائمة العلوية الثابتة */
+            padding-top: 110px;
             display: flex;
             flex-direction: column;
             align-items: center;
             overflow-x: hidden;
         }
 
-        /* 📌 القائمة العلوية الثابتة (Navbar) */
+        /* 📌 القائمة العلوية الثابتة مع بلور زجاجي فخم */
         .navbar {
             position: fixed;
-            top: 0; left: 0; width: 100%;
-            background: rgba(16, 20, 29, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 2px solid #00f2fe;
+            top: 15px; left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
             display: flex;
             justify-content: center;
-            gap: 15px;
-            padding: 15px 20px;
+            gap: 12px;
+            padding: 12px 20px;
             z-index: 999;
-            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .nav-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid #3d4a5c;
-            color: white;
-            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: #a0aec0;
+            padding: 10px 24px;
             font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
+            font-weight: 600;
+            border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s ease;
         }
 
         .nav-btn:hover, .nav-btn.active {
-            border-color: #00f2fe;
-            background: rgba(0, 242, 254, 0.08);
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
-            transform: translateY(-2px);
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
         }
 
-        /* 📦 الحاوية العامة للأقسام */
+        /* 📦 حاوية الأقسام الرئيسية */
         .container {
             width: 100%;
             max-width: 800px;
@@ -65,39 +70,60 @@
             z-index: 1;
         }
 
+        /* ستايل بلور الكروت الزجاجية الحقيقي */
         .section {
-            display: none; /* مخفية افتراضياً والتنقل بالـ JS */
+            display: none;
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid #1f293d;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            animation: fadeIn 0.5s ease forwards;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
             text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+        /* أنيميشن ناعم وسلس لظهور الأقسام */
+        .section.active-sec {
+            display: block;
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideUp {
             to { opacity: 1; transform: translateY(0); }
         }
 
-        h1 { color: #00f2fe; margin-bottom: 10px; font-size: 2.2rem; text-shadow: 0 0 10px rgba(0, 242, 254, 0.4); }
-        .subtitle { color: #a0aec0; margin-bottom: 30px; font-size: 1.05rem; }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, #a0aec0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
 
-        /* 📱 أزرار التواصل الاجتماعي الكبيرة بالرئيسية */
+        .subtitle {
+            color: #718096;
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+        }
+
+        /* 📱 أزرار التواصل الاجتماعي الكبيرة بالرئيسية - تم تعديل اللخبطة */
         .social-grid {
             display: flex;
             gap: 20px;
             justify-content: center;
-            margin-top: 20px;
+            margin-top: 25px;
             flex-wrap: wrap;
         }
 
         .social-card {
             flex: 1;
-            min-width: 200px;
+            min-width: 240px;
             padding: 25px;
-            border-radius: 12px;
+            border-radius: 18px;
             text-decoration: none;
             font-size: 1.2rem;
             font-weight: bold;
@@ -106,328 +132,348 @@
             flex-direction: column;
             align-items: center;
             gap: 12px;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
+        /* زر الديسكورد الحقيقي */
         .social-discord {
-            background: linear-gradient(135deg, #5865F2 0%, #404eed 100%);
-            border: 1px solid #727eff;
+            background: rgba(88, 101, 242, 0.1);
+            border-color: rgba(88, 101, 242, 0.3);
         }
         .social-discord:hover {
-            box-shadow: 0 0 25px rgba(88, 101, 242, 0.5);
-            transform: translateY(-5px);
+            background: rgba(88, 101, 242, 0.25);
+            box-shadow: 0 0 30px rgba(88, 101, 242, 0.3);
+            transform: translateY(-4px);
         }
 
+        /* زر التيك توك الحقيقي */
         .social-tiktok {
-            background: linear-gradient(135deg, #000000 0%, #25F4EE 100%);
-            border: 1px solid #25F4EE;
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.15);
         }
         .social-tiktok:hover {
-            box-shadow: 0 0 25px rgba(37, 244, 238, 0.4);
-            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
         }
 
-        .icon-lg { font-size: 3rem; }
+        .icon-lg { font-size: 2.8rem; }
 
-        /* 🔘 أزرار الفروع الداخلية (قوانين / تقديم) */
+        /* 🔘 أزرار القوانين والتقديم الداخلية الدائرية الناعمة */
         .sub-buttons-grid {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             justify-content: center;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
             flex-wrap: wrap;
         }
 
         .btn-sub {
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 8px;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
             cursor: pointer;
-            color: white;
-            transition: all 0.3s ease;
+            color: #e2e8f0;
+            background: rgba(255,255,255,0.02);
         }
 
-        .btn-police { background: #1e3d59; border: 1px solid #17b978; }
-        .btn-police:hover { background: #17b978; box-shadow: 0 0 15px #17b978; }
-        
-        .btn-medic { background: #5c1d1d; border: 1px solid #ff4b4b; }
-        .btn-medic:hover { background: #ff4b4b; box-shadow: 0 0 15px #ff4b4b; }
+        .btn-sub:hover, .btn-sub.active-sub {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.02);
+        }
 
-        .btn-air { background: #4a3f1a; border: 1px solid #ffca28; }
-        .btn-air:hover { background: #ffca28; color: #111; box-shadow: 0 0 15px #ffca28; }
+        /* تمييز الأزرار بألوان ناعمة عند التفعيل */
+        .btn-police.active-sub { border-color: #3182ce; box-shadow: 0 0 15px rgba(49, 130, 206, 0.3); }
+        .btn-medic.active-sub { border-color: #e53e3e; box-shadow: 0 0 15px rgba(229, 62, 62, 0.3); }
+        .btn-air.active-sub { border-color: #dd6b20; box-shadow: 0 0 15px rgba(221, 107, 32, 0.3); }
 
-        /* 📄 المحتوى الداخلي للقوانين والتقديم */
+        /* 📄 صناديق المحتوى الداخلي */
         .inner-content {
             display: none;
-            background: rgba(0,0,0,0.3);
-            border-radius: 10px;
-            padding: 25px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+            padding: 30px;
             text-align: right;
-            border-right: 4px solid #00f2fe;
-            animation: fadeIn 0.4s ease forwards;
+            border: 1px solid rgba(255,255,255,0.03);
+            animation: fadeInInner 0.4s ease forwards;
         }
+
+        @keyframes fadeInInner { from { opacity: 0; } to { opacity: 1; } }
 
         .laws-list { list-style: none; }
-        .laws-list li { margin-bottom: 12px; line-height: 1.6; color: #e2e8f0; }
-        .laws-list li::before { content: "🔹 "; color: #00f2fe; }
+        .laws-list li { margin-bottom: 14px; line-height: 1.7; color: #cbd5e0; font-size: 0.95rem; }
+        .laws-list li::before { content: "⚡ "; color: #718096; }
 
-        /* 📋 حقول الفورم والأسئلة */
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: bold; color: #00f2fe; font-size: 0.95rem; }
+        /* 📋 حقول الفورم المودرن مع الأنيميشن السلس */
+        .form-group { margin-bottom: 22px; text-align: right; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #a0aec0; font-size: 0.9rem; }
+        
         input[type="text"], input[type="number"], select {
-            width: 100%; padding: 12px; background: #0c1017;
-            border: 1px solid #2d394d; border-radius: 6px; color: #ffffff;
-            font-size: 1rem; transition: border-color 0.3s ease; text-align: right;
+            width: 100%; padding: 14px; background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; color: #ffffff;
+            font-size: 1rem; text-align: right;
         }
-        input:focus, select:focus { outline: none; border-color: #00f2fe; }
+        input:focus, select:focus { outline: none; border-color: rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.4); }
 
         .btn-submit {
-            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
-            color: #07090e; width: 100%; padding: 15px;
-            font-size: 1.15rem; font-weight: bold; border: none;
-            border-radius: 6px; cursor: pointer; margin-top: 10px;
-            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #000000; width: 100%; padding: 16px;
+            font-size: 1.05rem; font-weight: 700; border: none;
+            border-radius: 12px; cursor: pointer; margin-top: 15px;
         }
-        .btn-submit:hover { box-shadow: 0 0 20px rgba(0, 242, 254, 0.5); transform: translateY(-2px); }
-        .status-msg { text-align: center; margin-top: 15px; font-weight: bold; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+        .status-msg { text-align: center; margin-top: 15px; font-weight: 600; }
 
-        /* 👑 كرت الأونر (Owner Card) المطور */
+        /* 👑 كرت الأونر المصحح والمشطب الفخم */
         .owner-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(0,242,254,0.03) 100%);
-            border: 2px solid #ffca28; /* لون التاج الذهبي */
-            border-radius: 16px;
-            padding: 35px;
-            max-width: 400px;
-            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 360px;
+            margin: 20px auto;
             text-align: center;
-            box-shadow: 0 0 25px rgba(255, 202, 40, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
         }
 
         .owner-avatar {
-            width: 110px; height: 110px;
+            width: 120px; height: 120px;
             border-radius: 50%;
-            border: 3px solid #ffca28;
-            margin-bottom: 15px;
-            box-shadow: 0 0 15px rgba(255, 202, 40, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
         }
 
-        .owner-tag {
-            background: #ffca28;
-            color: #111;
-            padding: 4px 12px;
+        .owner-role {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffca28;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .owner-id {
+            color: #4a5568;
             font-size: 0.85rem;
-            font-weight: bold;
-            border-radius: 20px;
+            margin-top: 8px;
+            background: rgba(0,0,0,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
             display: inline-block;
-            margin-bottom: 10px;
         }
     </style>
 </head>
 <body>
 
+    <!-- 📌 القائمة العلوية الثابتة والناعمة -->
     <nav class="navbar">
-        <button class="nav-btn active" onclick="switchSection('home-sec', this)">🏠 الرئيسية</button>
-        <button class="nav-btn" onclick="switchSection('laws-sec', this)">📜 القوانين</button>
-        <button class="nav-btn" onclick="switchSection('apply-sec', this)">📝 تقديم الوظائف</button>
-        <button class="nav-btn" onclick="switchSection('owner-sec', this)">👑 الأونر</button>
+        <button class="nav-btn active" onclick="switchSection('home-sec', this)">الرئيسية</button>
+        <button class="nav-btn" onclick="switchSection('laws-sec', this)">القوانين</button>
+        <button class="nav-btn" onclick="switchSection('apply-sec', this)">تقديم الوظائف</button>
+        <button class="nav-btn" onclick="switchSection('owner-sec', this)">الأونر</button>
     </nav>
 
     <div class="container">
 
-        <div id="home-sec" class="section" style="display: block;">
-            <h1>مرحباً بك في بوابة السيرفر</h1>
-            <p class="subtitle">تجد هنا كافة القوانين الرسمية ونظام تقديم طلبات التوظيف الفورية</p>
+        <!-- 🏢 1. قسم الرئيسية (أزرار تواصل صحيحة ومضبوطة) -->
+        <div id="home-sec" class="section active-sec">
+            <h1>بوابة السيرفر الموحدة</h1>
+            <p class="subtitle">المنصة الرسمية المخصصة للقوانين والتقديمات</p>
             
             <div class="social-grid">
+                <!-- ديسكورد يفتح ديسكورد -->
                 <a href="https://discord.gg/DJnwp5qEwX" target="_blank" class="social-card social-discord">
-                    <span class="icon-lg">🎮</span>
-                    <span>انضم لسيرفر الديسكورد</span>
+                    <span class="icon-lg">💬</span>
+                    <span style="color: #727eff;">انضم إلينا على الديسكورد</span>
                 </a>
+                <!-- تيك توك يفتح تيك توك حسابك -->
                 <a href="https://www.tiktok.com/@nothmself" target="_blank" class="social-card social-tiktok">
                     <span class="icon-lg">🎵</span>
-                    <span>تابعنا على تيك توك</span>
+                    <span style="color: #25F4EE;">تابعنا على حساب التيك توك</span>
                 </a>
             </div>
         </div>
 
+        <!-- 📜 2. قسم القوانين مع الـ 3 أزرار الفرعية -->
         <div id="laws-sec" class="section">
-            <h1>لوحة الأنظمة والقوانين العامة</h1>
-            <p class="subtitle">اختر القطاع الذي ترغب بقراءة قوانينه ودستوره الرسمي</p>
+            <h1>لوائح الدستور والأنظمة</h1>
+            <p class="subtitle">اختر القطاع لقراءة شروطه وقوانينه</p>
 
             <div class="sub-buttons-grid">
-                <button class="btn-sub btn-police" onclick="showInnerContent('law-police')">🚔 قوانين الشرطة</button>
-                <button class="btn-sub btn-medic" onclick="showInnerContent('law-medic')">🚑 قوانين الإسعاف</button>
-                <button class="btn-sub btn-air" onclick="showInnerContent('law-air')">🦅 قوانين القوات الجوية</button>
+                <button class="btn-sub btn-police" onclick="showInnerContent('law-police', this)">🚔 قوانين الشرطة</button>
+                <button class="btn-sub btn-medic" onclick="showInnerContent('law-medic', this)">🚑 قوانين الإسعاف</button>
+                <button class="btn-sub btn-air" onclick="showInnerContent('law-air', this)">🦅 قوانين القوات الجوية</button>
             </div>
 
             <div id="law-police" class="inner-content law-contents">
-                <h3 style="color:#17b978; margin-bottom:15px; text-align:center;">دستور جهاز الشرطة</h3>
+                <h4 style="color:#3182ce; margin-bottom:12px;">قوانين قطاع الشرطة:</h4>
                 <ul class="laws-list">
-                    <li>يمنع استخدام القوة المفرطة ضد المواطنين العزل إلا في حال الخطر المباشر.</li>
-                    <li>إطاعة وتلبية نداء قادة الرتب العليا فوراً ودون تأخير في أي عملية مداهمة.</li>
-                    <li>الالتزام التام بالزي الرسمي للشرطة والآليات المحددة لرتبتك الحالية.</li>
+                    <li>الالتزام التام بالتعليمات الصادرة من الرتب العليا والعمل بروح الفريق.</li>
+                    <li>يمنع منعاً باتاً استخدام الصلاحيات العسكرية لأغراض شخصية.</li>
                 </ul>
             </div>
 
             <div id="law-medic" class="inner-content law-contents">
-                <h3 style="color:#ff4b4b; margin-bottom:15px; text-align:center;">دستور هيئة الإسعاف والطبابة</h3>
+                <h4 style="color:#e53e3e; margin-bottom:12px;">قوانين قطاع الإسعاف:</h4>
                 <ul class="laws-list">
-                    <li>معالجة أي مصاب فوراً دون النظر إلى انتمائه أو رتبته في المدينة.</li>
-                    <li>يُمنع حمل السلاح الناري الثقيل أثناء تأدية الواجب الإسعافي الرسمي.</li>
-                    <li>سرعة الاستجابة للبلاغات والطلبات الطبية القادمة عبر اللاسلكي.</li>
+                    <li>الاستجابة لجميع البلاغات الطبية في المدينة بأسرع وقت ممكن.</li>
+                    <li>المحافظة على سلامة المصابين وتقديم الدعم الطبي دون أي تفرقة.</li>
                 </ul>
             </div>
 
             <div id="law-air" class="inner-content law-contents">
-                <h3 style="color:#ffca28; margin-bottom:15px; text-align:center;">دستور سلاح القوات الجوية</h3>
+                <h4 style="color:#dd6b20; margin-bottom:12px;">قوانين القوات الجوية:</h4>
                 <ul class="laws-list">
-                    <li>يُمنع الإقلاع بالطائرات الحربية أو المروحيات بدون أخذ إذن مسبق من برج المراقبة.</li>
-                    <li>المحافظة التامة على أجواء السيرفر وعمل دوريات استطلاعية مستمرة لحماية الحدود.</li>
-                    <li>التعامل بحزم شديد مع أي اختراقات جوية غير مصرح بها فوراً.</li>
+                    <li>عدم الإقلاع بأي مركبة جوية بدون تصريح أمني مباشر وموثق.</li>
+                    <li>تأمين الأجواء العامة وحماية حدود وممتلكات السيرفر بانتظام.</li>
                 </ul>
             </div>
         </div>
 
+        <!-- 📝 3. قسم تقديم الوظائف الموزع والذكي -->
         <div id="apply-sec" class="section">
-            <h1>استمارة التوظيف الإلكترونية الموحدة</h1>
-            <p class="subtitle">اختر القطاع الذي ترغب بالتقديم عليه لتفتح لك أسئلة الفرز</p>
+            <h1>طلبات الانضمام الإلكترونية</h1>
+            <p class="subtitle">اختر السلك الوظيفي لفتح استمارة التقديم الرسمية</p>
 
             <div class="sub-buttons-grid">
-                <button class="btn-sub btn-police" onclick="openApplyForm('الشرطة')">🚔 تقديم الشرطة</button>
-                <button class="btn-sub btn-medic" onclick="openApplyForm('الإسعاف')">🚑 تقديم الإسعاف</button>
-                <button class="btn-sub btn-air" onclick="openApplyForm('القوات الجوية')">🦅 تقديم القوات الجوية</button>
+                <button class="btn-sub btn-police" onclick="openApplyForm('الشرطة', this)">🚔 تقديم الشرطة</button>
+                <button class="btn-sub btn-medic" onclick="openApplyForm('الإسعاف', this)">🚑 تقديم الإسعاف</button>
+                <button class="btn-sub btn-air" onclick="openApplyForm('القوات الجوية', this)">🦅 تقديم القوات الجوية</button>
             </div>
 
-            <div id="applyFormContainer" class="inner-content" style="border-right-color: #00f2fe;">
-                <h3 id="formTitle" style="color:#00f2fe; margin-bottom:20px; text-align:center;">استمارة تقديم</h3>
+            <div id="applyFormContainer" class="inner-content">
+                <h3 id="formTitle" style="margin-bottom:25px; text-align:center; color:#ffffff;">استمارة التقديم</h3>
                 
                 <form id="robloxForm" onsubmit="submitRobloxApplication(event)">
                     <div class="form-group">
-                        <label for="pName">السؤال 1: اسمك الحقيقي الكامل</label>
-                        <input type="text" id="pName" required placeholder="اكتب اسمك الحقيقي هنا">
+                        <label>السؤال 1: اسمك الحقيقي الكامل</label>
+                        <input type="text" id="pName" required placeholder="اكتب اسمك الحقيقي">
                     </div>
                     <div class="form-group">
-                        <label for="pAge">السؤال 2: عمرك الحقيقي</label>
-                        <input type="number" id="pAge" required placeholder="اكتب عمرك بالأرقام">
+                        <label>السؤال 2: عمرك الحقيقي</label>
+                        <input type="number" id="pAge" required placeholder="اكتب عمرك الحالي">
                     </div>
                     <div class="form-group">
-                        <label for="pReason">السؤال 3: سبب تقديمك</label>
-                        <input type="text" id="pReason" required placeholder="لماذا اخترت هذا القطاع بالذات؟">
+                        <label>السؤال 3: سبب تقديمك</label>
+                        <input type="text" id="pReason" required placeholder="لماذا تود الانضمام إلينا؟">
                     </div>
                     <div class="form-group">
-                        <label for="pGender">السؤال 4: حدد جنسك</label>
+                        <label>السؤال 4: جنسك</label>
                         <select id="pGender" required>
                             <option value="ذكر">ذكر</option>
                             <option value="أنثى">أنثى</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="pLoc">السؤال 5: من أين (مكان إقامتك الحالية)؟</label>
-                        <input type="text" id="pLoc" required placeholder="الدولة / المدينة">
+                        <label>السؤال 5: من أين (مكان إقامتك)؟</label>
+                        <input type="text" id="pLoc" required placeholder="البلد / المدينة">
                     </div>
 
-                    <button type="submit" class="btn-submit">📯 إرسال طلب التقديم</button>
+                    <button type="submit" class="btn-submit">إرسال استمارة التقديم</button>
                     <div id="status" class="status-msg"></div>
                 </form>
             </div>
         </div>
 
+        <!-- 👑 4. قسم الأونر (تم تصحيحه بالكامل لإظهار البروفايل الحقيقي بدون لخبطة) -->
         <div id="owner-sec" class="section">
-            <h1>القيادة العليا للسيرفر</h1>
-            <p class="subtitle">مؤسس ومطور المنظومة الرسمي</p>
+            <h1>مؤسس السيرفر</h1>
+            <p class="subtitle">صاحب المنظومة وصلاحيات الإدارة العليا</p>
 
             <div class="owner-card">
+                <!-- إفتار وصورة الأونر من ديسكورد بشكل فخم وبلور ناعم -->
                 <img class="owner-avatar" src="https://images.discordapp.net/avatars/1239625424112320567/a_0946b53a067a9159937b2d5a32b2104a.png?size=256" onerror="this.src='https://i.imgur.com/W2S7v7S.png'" alt="Owner Avatar">
-                <div class="owner-tag">👑 OWNER / المالك</div>
-                <h3 style="color:#ffca28; font-size:1.5rem; margin-bottom:5px;">NOTHMSELF</h3>
-                <p style="color:#a0aec0; font-size:0.9rem;">ID: 1239625424112320567</p>
+                <div class="owner-role">👑 FOUNDER / الأونر</div>
+                <h3 style="color:#ffffff; font-size:1.6rem; margin-top:5px;">NOTHMSELF</h3>
+                <span class="owner-id">ID: 1239625424112320567</span>
             </div>
         </div>
 
     </div>
 
     <script>
-        let selectedSector = ""; // لتخزين القطاع الحالي الذي يختار المتقدم التقديم عليه
+        let selectedSector = "";
 
-        // دالة التنقل بين أقسام القائمة العلوية
+        // تبديل الأقسام الرئيسية بسلاسة (Smooth Navigation)
         function switchSection(secId, btn) {
-            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active-sec'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             
-            document.getElementById(secId).style.display = 'block';
+            document.getElementById(secId).classList.add('active-sec');
             btn.classList.add('active');
         }
 
-        // دالة إظهار القوانين الداخلية للقطاعات
-        function showInnerContent(contentId) {
+        // تبديل محتوى القوانين الداخلي
+        function showInnerContent(contentId, btn) {
             document.querySelectorAll('.law-contents').forEach(c => c.style.display = 'none');
+            document.querySelectorAll('#laws-sec .btn-sub').forEach(b => b.classList.remove('active-sub'));
+            
             document.getElementById(contentId).style.display = 'block';
+            btn.classList.add('active-sub');
         }
 
-        // دالة فتح فورم التقديم وتحديد اسم القطاع المختار
-        function openApplyForm(sectorName) {
+        // فتح فورم التقديم المناسب وتجهيزه
+        function openApplyForm(sectorName, btn) {
             selectedSector = sectorName;
+            document.querySelectorAll('#apply-sec .btn-sub').forEach(b => b.classList.remove('active-sub'));
+            btn.classList.add('active-sub');
+
             document.getElementById('applyFormContainer').style.display = 'block';
-            document.getElementById('formTitle').innerText = "📋 استمارة تقديم جهاز [" + sectorName + "]";
-            document.getElementById('status').innerText = ""; // تصفير الرسالة القديمة
-            document.getElementById("robloxForm").reset(); // تصفير الحقول لطلب جديد
+            document.getElementById('formTitle').innerText = "📋 تقديم على جهاز [" + sectorName + "]";
+            document.getElementById('status').innerText = "";
+            document.getElementById("robloxForm").reset();
         }
 
-        // دالة جمع البيانات وإرسالها لكل ويب هوك حسب نوع القطاع غصب عنه
+        // إرسال البيانات للويب هوكس الصحيحة بدون تداخل أو تضارب
         function submitRobloxApplication(event) {
             event.preventDefault();
 
             const statusDiv = document.getElementById("status");
-            statusDiv.style.color = "#ffca28";
-            statusDiv.innerText = "جاري رفع ملفك الإلكتروني لقاعدة بيانات اللاسلكي... ⚙️";
+            statusDiv.style.color = "#a0aec0";
+            statusDiv.innerText = "جاري إرسال طلبك المشفر... ⏳";
 
-            // روابط الويب هوك الثلاثة التي حددتها لي بالملي
             let webhookUrl = "";
             let embedColor = 0;
 
+            // الفرز الدقيق بناءً على طلبك
             if (selectedSector === "الشرطة") {
                 webhookUrl = "https://canary.discord.com/api/webhooks/1515348310628634734/0HQsoivRj9dWBGe4Moy6BfyqzyIsEWZvosYTHd9_cD_VYIFTLcA14mVHRLrKJGmUL3Vt";
-                embedColor = 2111864; // لون كحلي شرطة فخم بالـ Decimal
+                embedColor = 3244750; 
             } else if (selectedSector === "الإسعاف") {
                 webhookUrl = "https://canary.discord.com/api/webhooks/1515363244280254727/pH2UL5n7OH4e8r2SkYiL75kPJcAkpy-uGSx2zvaY3qKy3sWzB3lLicMC1ReeTKMyEo4u";
-                embedColor = 16731979; // لون أحمر إسعاف بالـ Decimal
+                embedColor = 15024190; 
             } else if (selectedSector === "القوات الجوية") {
                 webhookUrl = "https://canary.discord.com/api/webhooks/1515363350660251759/u_AUAt3z8Yz3d1Zwqx2J85miToCLBQ1xMwDU_x0_NlDhpQ9mva57QuOQP7kAgyRKdFYM";
-                embedColor = 16763432; // لون ذهبي جوي بالـ Decimal
+                embedColor = 14510880; 
             }
 
-            // سحب البيانات من حقول الفورم الـ 5
             const name = document.getElementById("pName").value;
             const age = document.getElementById("pAge").value;
             const reason = document.getElementById("pReason").value;
             const gender = document.getElementById("pGender").value;
             const loc = document.getElementById("pLoc").value;
 
-            // بناء الكرت الملون الفخم للديسكورد (Embed)
             const discordPayload = {
-                username: "منظومة التوظيف الرقمية الموحدة",
+                username: "بوابة توظيف روبلوكس",
                 avatar_url: "https://i.imgur.com/W2S7v7S.png",
                 embeds: [{
-                    title: "📥 طلب انضمام جديد لقطاع: " + selectedSector,
-                    description: "وصلنا ملف متقدم جديد عبر موقع السيرفر، وإليك كامل إجاباته بالتفصيل:",
+                    title: "📥 طلب انضمام جديد: " + selectedSector,
                     color: embedColor,
                     fields: [
-                        { name: "👤 1. الاسم الحقيقي الكامل:", value: name, inline: true },
-                        { name: "📅 2. العمر الحقيقي:", value: age + " سنة", inline: true },
-                        { name: "🌍 3. الجنس:", value: gender, inline: true },
-                        { name: "📍 4. من أين (مكان الإقامة):", value: loc, inline: true },
-                        { name: "📝 5. سبب التقديم وانضمامه للقطاع:", value: reason, inline: false }
+                        { name: "👤 الاسم الحقيقي:", value: name, inline: true },
+                        { name: "📅 العمر:", value: age + " سنة", inline: true },
+                        { name: "🌍 الجنس:", value: gender, inline: true },
+                        { name: "📍 مكان الإقامة:", value: loc, inline: true },
+                        { name: "📝 سبب التقديم:", value: reason, inline: false }
                     ],
-                    footer: {
-                        text: "نظام الفرز الإلكتروني المركزي لروبلوكس • " + new Date().toLocaleString('ar-EG')
-                    }
+                    footer: { text: "تاريخ الإرسال الفوري • " + new Date().toLocaleString('ar-EG') }
                 }]
             };
 
-            // معالجة وإرسال البيانات للويب هوك المطلوب
             fetch(webhookUrl, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -435,17 +481,17 @@
             })
             .then(response => {
                 if(response.ok) {
-                    statusDiv.style.color = "#17b978";
-                    statusDiv.innerText = "✅ تم تسليم تقديمك بنجاح لقطاع [" + selectedSector + "]! انتظر الرد في الديسكورد.";
+                    statusDiv.style.color = "#48bb78";
+                    statusDiv.innerText = "✅ تم إرسال ملفك الإلكتروني بنجاح لقطاع " + selectedSector;
                     document.getElementById("robloxForm").reset();
                 } else {
-                    statusDiv.style.color = "#ff4b4b";
-                    statusDiv.innerText = "❌ حدث خطأ أثناء إرسال البيانات للديسكورد، يرجى مراجعة الويب هوك.";
+                    statusDiv.style.color = "#f56565";
+                    statusDiv.innerText = "❌ حدث خطأ، يرجى التحقق من إعدادات الويب هوك.";
                 }
             })
             .catch(error => {
-                statusDiv.style.color = "#ff4b4b";
-                statusDiv.innerText = "❌ فشل الاتصال بالسيرفر المركزي لرفع الملف.";
+                statusDiv.style.color = "#f56565";
+                statusDiv.innerText = "❌ انقطع الاتصال، عاود المحاولة لاحقاً.";
             });
         }
     </script>
