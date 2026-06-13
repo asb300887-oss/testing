@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google - استكشاف</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        /* تأثير البلور والخلفية الضبابية عند الفتح */
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease; /* سلاسة الاختفاء */
+        }
+
+        /* زر استكشاف الفخم */
+        .explore-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #4285F4, #34A853, #FBBC05, #EA4335);
+            background-size: 300% 300%;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* حجب عناصر الموقع الخلفية حتى يتم إزالة البلور */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            opacity: 0.3;
+            transform: scale(0.95);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        /* تأثير السلاسة بعد الضغط على الزر */
+        .clear-screen .blur-overlay {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .clear-screen .main-container {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* شعار قوقل الشهير بالألوان */
+        .google-logo {
+            font-size: 5rem;
+            font-weight: bold;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            user-select: none;
+        }
+        .g1 { color: #4285F4; }
+        .g2 { color: #EA4335; }
+        .g3 { color: #FBBC05; }
+        .g4 { color: #4285F4; }
+        .g5 { color: #34A853; }
+        .g6 { color: #EA4335; }
+
+        /* رسالة الترحيب التي تظهر بسلاسة */
+        .welcome-msg {
+            font-size: 2rem;
+            color: #3c4043;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+        }
+
+        .clear-screen .welcome-msg {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blur-overlay" id="overlay">
+        <button class="explore-btn" onclick="startExploration()">استكشاف</button>
+    </div>
+
+    <div class="main-container">
+        <div class="google-logo">
+            <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        </div>
+        
+        <div class="welcome-msg">مرحبا بك 🥳✨</div>
+    </div>
+
+    <script>
+        function startExploration() {
+            // إضافة كلاس لإزالة البلور وتشغيل الانيميشن السلس
+            document.body.classList.add('clear-screen');
+        }
+    </script>
+
+</body>
+</html>
