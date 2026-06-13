@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google - استكشاف</title>
+    <title>بوابة التجنيد العسكرية الرقمية</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,128 +12,333 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        body, html {
-            height: 100%;
-            overflow: hidden;
-            background-color: #ffffff;
-        }
-
-        /* تأثير البلور والخلفية الضبابية عند الفتح */
-        .blur-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 10;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 1s ease, visibility 1s ease; /* سلاسة الاختفاء */
-        }
-
-        /* زر استكشاف الفخم */
-        .explore-btn {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: white;
-            background: linear-gradient(45deg, #4285F4, #34A853, #FBBC05, #EA4335);
-            background-size: 300% 300%;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: gradientMove 5s ease infinite;
-        }
-
-        .explore-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* حجب عناصر الموقع الخلفية حتى يتم إزالة البلور */
-        .main-container {
+        body {
+            background: linear-gradient(135deg, #1a252f 0%, #11171d 100%);
+            color: #ffffff;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            height: 100%;
-            opacity: 0.3;
-            transform: scale(0.95);
-            transition: opacity 1.2s ease, transform 1.2s ease;
+            padding: 30px 20px;
         }
 
-        /* تأثير السلاسة بعد الضغط على الزر */
-        .clear-screen .blur-overlay {
-            opacity: 0;
-            visibility: hidden;
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid #c5a059; /* لون ذهبي عسكري */
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            text-align: center;
         }
 
-        .clear-screen .main-container {
-            opacity: 1;
-            transform: scale(1);
+        .badge {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: #c5a059;
         }
 
-        /* شعار قوقل الشهير بالألوان */
-        .google-logo {
-            font-size: 5rem;
-            font-weight: bold;
-            letter-spacing: -2px;
-            margin-bottom: 30px;
-            user-select: none;
-        }
-        .g1 { color: #4285F4; }
-        .g2 { color: #EA4335; }
-        .g3 { color: #FBBC05; }
-        .g4 { color: #4285F4; }
-        .g5 { color: #34A853; }
-        .g6 { color: #EA4335; }
-
-        /* رسالة الترحيب التي تظهر بسلاسة */
-        .welcome-msg {
+        h1 {
             font-size: 2rem;
-            color: #3c4043;
-            margin-top: 20px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+            margin-bottom: 10px;
+            color: #c5a059;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
-        .clear-screen .welcome-msg {
-            opacity: 1;
-            transform: translateY(0);
+        .subtitle {
+            color: #a0aec0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* الأزرار الرئيسية */
+        .main-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-laws {
+            background-color: #2c3e50;
+            color: #ffffff;
+            border: 1px solid #34495e;
+        }
+
+        .btn-laws:hover {
+            background-color: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .btn-apply {
+            background-color: #c5a059;
+            color: #11171d;
+        }
+
+        .btn-apply:hover {
+            background-color: #e6bc6b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        /* أقسام المحتوى المتغيرة */
+        .content-section {
+            display: none; /* مخفي تلقائياً */
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: right;
+            border-top: 3px solid #c5a059;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنسيق القوانين */
+        .laws-list {
+            list-style: none;
+        }
+
+        .laws-list li {
+            position: relative;
+            padding-right: 25px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .laws-list li::before {
+            content: "🎖️";
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        /* تنسيق الأسئلة والاستمارة */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #c5a059;
+        }
+
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: #1a252f;
+            border: 1px solid #4a5568;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #c5a059;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .btn-submit {
+            background-color: #27ae60;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2ecc71;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .status-msg {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-    <div class="blur-overlay" id="overlay">
-        <button class="explore-btn" onclick="startExploration()">استكشاف</button>
-    </div>
+    <div class="container">
+        <div class="badge">🦅</div>
+        <h1>بوابة التجنيد والتقدم العسكري</h1>
+        <p class="subtitle">وزارة الدفاع والداخلية الرقمية</p>
 
-    <div class="main-container">
-        <div class="google-logo">
-            <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        <!-- الأزرار الرئيسية لفتح القوائم -->
+        <div class="main-buttons">
+            <button class="btn btn-laws" onclick="showSection('laws-section')">📜 القوانين العسكرية</button>
+            <button class="btn btn-apply" onclick="showSection('apply-section')">📝 تقديم طلب جديد</button>
         </div>
-        
-        <div class="welcome-msg">مرحبا بك 🥳✨</div>
+
+        <!-- قسم القوانين العسكرية -->
+        <div id="laws-section" class="content-section">
+            <h2 style="color: #c5a059; margin-bottom: 20px; text-align: center;">الدستور والقوانين العسكرية العامة</h2>
+            <ul class="laws-list">
+                <li>يجب على كل جندي إطاعة الأوامر العسكرية الصادرة من القيادة العليا فوراً ودون نقاش.</li>
+                <li>يُمنع منعاً باتاً تسريب أي معلومات أو خطط عسكرية خارج أسوار القطاع.</li>
+                <li>الاحترام المتبادل بين الرتب العليا والدنيا أساس العمل العسكري المنضبط.</li>
+                <li>الالتزام بالزي الرسمي الكامل والتواجد في مقر العمل في الأوقات المحددة.</li>
+                <li>سوء استخدام الأسلحة العسكرية أو الآليات يعرض صاحبه للمحاكمة العسكرية الفورية والتشهير.</li>
+            </ul>
+        </div>
+
+        <!-- قسم استمارة التقديم والأسئلة الستة -->
+        <div id="apply-section" class="content-section">
+            <h2 style="color: #c5a059; margin-bottom: 20px; text-align: center;">استمارة طلب الانضمام للخدمة</h2>
+            
+            <form id="militaryForm" onsubmit="sendApplication(event)">
+                
+                <!-- السؤال الأول -->
+                <div class="form-group">
+                    <label for="fullName">السؤال 1: اسمك الكامل الحقيقي</label>
+                    <input type="text" id="fullName" required placeholder="اكتب اسمك الثلاثي أو الرباعي هنا">
+                </div>
+
+                <!-- السؤال الثاني -->
+                <div class="form-group">
+                    <label for="realAge">السؤال 2: عمرك الحقيقي</label>
+                    <input type="number" id="realAge" required min="15" max="60" placeholder="اكتب عمرك بالأرقام">
+                </div>
+
+                <!-- السؤال الثالث -->
+                <div class="form-group">
+                    <label for="reason">السؤال 3: سبب التقديم والانضمام إلينا</label>
+                    <textarea id="reason" required placeholder="اشرح لنا بالتفصيل لماذا ترغب بالانضمام للقطاع العسكري؟"></textarea>
+                </div>
+
+                <!-- السؤال الرابع -->
+                <div class="form-group">
+                    <label for="experience">السؤال 4: اذكر خبراتك السابقة</label>
+                    <textarea id="experience" required placeholder="هل عملت في قطاعات عسكرية أو إدارية سابقة؟ اذكرها هنا"></textarea>
+                </div>
+
+                <!-- السؤال الخامس -->
+                <div class="form-group">
+                    <label for="gender">السؤال 5: حدد جنسك</label>
+                    <select id="gender" required>
+                        <option value="" disabled selected>اختر الجنس...</option>
+                        <option value="ذكر">ذكر</option>
+                        <option value="أنثى">أنثى</option>
+                    </select>
+                </div>
+
+                <!-- السؤال السادس -->
+                <div class="form-group">
+                    <label for="location">السؤال 6: من أين (مكان الإقامة الحالي)؟</label>
+                    <input type="text" id="location" required placeholder="الدولة / المدينة">
+                </div>
+
+                <!-- زر الإرسال -->
+                <button type="submit" class="btn btn-submit">📯 إرسال التقديم العسكري</button>
+                
+                <!-- رسالة حالة الإرسال -->
+                <div id="status" class="status-msg"></div>
+            </form>
+        </div>
     </div>
 
     <script>
-        function startExploration() {
-            // إضافة كلاس لإزالة البلور وتشغيل الانيميشن السلس
-            document.body.classList.add('clear-screen');
+        // دالة التنقل وإظهار الأقسام بسلاسة عند الضغط على الأزرار
+        function showSection(sectionId) {
+            // إخفاء كل الأقسام أولاً
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            // إظهار القسم المطلوب فقط
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        // دالة جمع الإجابات وإرسالها للـ Discord Webhook
+        function sendApplication(event) {
+            event.preventDefault(); // منع الصفحة من إعادة التحميل
+
+            const webhookUrl = "https://canary.discord.com/api/webhooks/1515348310628634734/0HQsoivRj9dWBGe4Moy6BfyqzyIsEWZvosYTHd9_cD_VYIFTLcA14mVHRLrKJGmUL3Vt";
+            const statusDiv = document.getElementById("status");
+            statusDiv.style.color = "#FBBC05";
+            statusDiv.innerText = "جاري إرسال ملفك للقيادة العليا... ⚙️";
+
+            // سحب البيانات من المدخلات
+            const name = document.getElementById("fullName").value;
+            const age = document.getElementById("realAge").value;
+            const reason = document.getElementById("reason").value;
+            const exp = document.getElementById("experience").value;
+            const gender = document.getElementById("gender").value;
+            const loc = document.getElementById("location").value;
+
+            // تنسيق الرسالة بشكل "Embed" فخم داخل الديسكورد بالألوان
+            const discordPayload = {
+                username: "بوابة القيادة العسكرية",
+                avatar_url: "https://i.imgur.com/W2S7v7S.png", // أيقونة افتراضية هيبة
+                embeds: [{
+                    title: "🎖️ طلب تقديم عسكري جديد 🎖️",
+                    description: "تم استقبال ملف تقديم جديد عبر البوابة الرقمية للموقع، وإليك تفاصيل إجابات المتقدم:",
+                    color: 12951641, // لون ذهبي عسكري بالـ Hex-to-Decimal
+                    fields: [
+                        { name: "👤 1. الاسم الكامل:", value: name, inline: true },
+                        { name: "📅 2. العمر الحقيقي:", value: age + " سنة", inline: true },
+                        { name: "🌍 5. الجنس:", value: gender, inline: true },
+                        { name: "📍 6. مكان الإقامة (من أين):", value: loc, inline: true },
+                        { name: "📝 3. سبب التقديم للقطاع:", value: reason, inline: false },
+                        { name: "🛠️ 4. الخبرات السابقة:", value: exp, inline: false }
+                    ],
+                    footer: {
+                        text: "نظام إدارة الملفات العسكرية التلقائي • " + new Date().toLocaleString('ar-EG')
+                    }
+                }]
+            };
+
+            // إرسال البيانات باستخدام fetch API لـ ديسكورد غصب عنه
+            fetch(webhookUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(discordPayload)
+            })
+            .then(response => {
+                if(response.ok) {
+                    statusDiv.style.color = "#2ecc71";
+                    statusDiv.innerText = "✅ تم إرسال تقديمك بنجاح! انتظر رد القيادة.";
+                    document.getElementById("militaryForm").reset(); // تصفير الاستمارة بعد الإرسال
+                } else {
+                    statusDiv.style.color = "#e74c3c";
+                    statusDiv.innerText = "❌ حدث خطأ أثناء الإرسال، تأكد من اتصالك.";
+                }
+            })
+            .catch(error => {
+                statusDiv.style.color = "#e74c3c";
+                statusDiv.innerText = "❌ فشل الاتصال بالسيرفر العسكري.";
+                console.error(error);
+            });
         }
     </script>
 
