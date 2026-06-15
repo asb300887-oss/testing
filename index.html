@@ -3,496 +3,609 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة روبلوكس الاحترافية</title>
+    <title>متجر نِفر الاحترافي</title>
     <style>
-        /* إعدادات وتصفير الصفحة */
+        :root {
+            --bg-main: #0f0f12;
+            --bg-card: #16161e;
+            --bg-input: #1e1e26;
+            --accent: #ff4757;
+            --accent-hover: #e84118;
+            --text-main: #ffffff;
+            --text-muted: #a4b0be;
+            --success: #2ed573;
+        }
+
         * {
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
-            background: linear-gradient(135deg, #0f111a 0%, #07080c 100%);
-            color: #ffffff;
-            min-height: 100vh;
-            padding-top: 110px;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            padding-bottom: 60px;
+        }
+
+        /* الهيدر والشعار */
+        header {
+            background-color: var(--bg-card);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .store-logo {
+            width: 90px;
+            height: 90px;
+            background-color: var(--bg-input);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        header h1 {
+            font-size: 26px;
+            color: var(--text-main);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* التقسيم الأساسي للموقع */
+        .main-layout {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #232330;
+            transition: transform 0.3s ease, border-color 0.3s ease;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
         }
 
-        /* 📌 القائمة العلوية الثابتة مع بلور زجاجي فخم */
-        .navbar {
-            position: fixed;
-            top: 15px; left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 800px;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 30px;
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            padding: 12px 20px;
-            z-index: 999;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
         }
 
-        .nav-btn {
-            background: transparent;
-            border: none;
-            color: #a0aec0;
-            padding: 10px 24px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 20px;
-            cursor: pointer;
-        }
-
-        .nav-btn:hover, .nav-btn.active {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
-        }
-
-        /* 📦 حاوية الأقسام الرئيسية */
-        .container {
+        .product-img-container {
             width: 100%;
-            max-width: 800px;
+            height: 200px;
+            background-color: #232330;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
             padding: 20px;
-            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
-        /* ستايل بلور الكروت الزجاجية الحقيقي */
-        .section {
-            display: none;
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-            text-align: center;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        /* أنيميشن ناعم وسلس لظهور الأقسام */
-        .section.active-sec {
-            display: block;
-            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-
-        @keyframes slideUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, #ffffff, #a0aec0);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .product-title {
+            font-size: 19px;
             margin-bottom: 8px;
         }
 
-        .subtitle {
-            color: #718096;
-            margin-bottom: 35px;
-            font-size: 1.05rem;
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.5;
         }
 
-        /* 📱 أزرار التواصل الاجتماعي الكبيرة بالرئيسية - تم تعديل اللخبطة */
-        .social-grid {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 25px;
-            flex-wrap: wrap;
+        /* خيارات الاشتراك والمدة داخل المنتج */
+        .product-options {
+            background-color: var(--bg-input);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
         }
 
-        .social-card {
-            flex: 1;
-            min-width: 240px;
-            padding: 25px;
-            border-radius: 18px;
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: bold;
+        .product-options label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .option-select {
+            width: 100%;
+            background-color: var(--bg-card);
             color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* زر الديسكورد الحقيقي */
-        .social-discord {
-            background: rgba(88, 101, 242, 0.1);
-            border-color: rgba(88, 101, 242, 0.3);
-        }
-        .social-discord:hover {
-            background: rgba(88, 101, 242, 0.25);
-            box-shadow: 0 0 30px rgba(88, 101, 242, 0.3);
-            transform: translateY(-4px);
-        }
-
-        /* زر التيك توك الحقيقي */
-        .social-tiktok {
-            background: rgba(255, 255, 255, 0.03);
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-        .social-tiktok:hover {
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
-            transform: translateY(-4px);
-        }
-
-        .icon-lg { font-size: 2.8rem; }
-
-        /* 🔘 أزرار القوانين والتقديم الداخلية الدائرية الناعمة */
-        .sub-buttons-grid {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 35px;
-            flex-wrap: wrap;
-        }
-
-        .btn-sub {
-            padding: 12px 28px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px;
+            border: 1px solid #323242;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
             cursor: pointer;
-            color: #e2e8f0;
-            background: rgba(255,255,255,0.02);
         }
 
-        .btn-sub:hover, .btn-sub.active-sub {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.08);
-            transform: scale(1.02);
+        .price-display {
+            font-size: 20px;
+            color: var(--success);
+            font-weight: bold;
+            margin-bottom: 15px;
         }
 
-        /* تمييز الأزرار بألوان ناعمة عند التفعيل */
-        .btn-police.active-sub { border-color: #3182ce; box-shadow: 0 0 15px rgba(49, 130, 206, 0.3); }
-        .btn-medic.active-sub { border-color: #e53e3e; box-shadow: 0 0 15px rgba(229, 62, 62, 0.3); }
-        .btn-air.active-sub { border-color: #dd6b20; box-shadow: 0 0 15px rgba(221, 107, 32, 0.3); }
-
-        /* 📄 صناديق المحتوى الداخلي */
-        .inner-content {
-            display: none;
-            background: rgba(0, 0, 0, 0.15);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: right;
-            border: 1px solid rgba(255,255,255,0.03);
-            animation: fadeInInner 0.4s ease forwards;
+        .btn-add-cart {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: auto;
         }
 
-        @keyframes fadeInInner { from { opacity: 0; } to { opacity: 1; } }
-
-        .laws-list { list-style: none; }
-        .laws-list li { margin-bottom: 14px; line-height: 1.7; color: #cbd5e0; font-size: 0.95rem; }
-        .laws-list li::before { content: "⚡ "; color: #718096; }
-
-        /* 📋 حقول الفورم المودرن مع الأنيميشن السلس */
-        .form-group { margin-bottom: 22px; text-align: right; }
-        label { display: block; margin-bottom: 8px; font-weight: 600; color: #a0aec0; font-size: 0.9rem; }
-        
-        input[type="text"], input[type="number"], select {
-            width: 100%; padding: 14px; background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; color: #ffffff;
-            font-size: 1rem; text-align: right;
-        }
-        input:focus, select:focus { outline: none; border-color: rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.4); }
-
-        .btn-submit {
-            background: #ffffff;
-            color: #000000; width: 100%; padding: 16px;
-            font-size: 1.05rem; font-weight: 700; border: none;
-            border-radius: 12px; cursor: pointer; margin-top: 15px;
-        }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
-        .status-msg { text-align: center; margin-top: 15px; font-weight: 600; }
-
-        /* 👑 كرت الأونر المصحح والمشطب الفخم */
-        .owner-card {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            padding: 40px;
-            max-width: 360px;
-            margin: 20px auto;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        .btn-add-cart:hover {
+            background-color: var(--accent-hover);
         }
 
-        .owner-avatar {
-            width: 120px; height: 120px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+        /* السلة والكوبونات */
+        .sidebar {
+            background-color: var(--bg-card);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid #232330;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            border-bottom: 1px solid #232330;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
             margin-bottom: 20px;
         }
 
-        .owner-role {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #ffca28;
-            text-transform: uppercase;
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #1e1e26;
+            font-size: 13px;
+        }
+
+        .cart-item-info h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .cart-item-info p {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* قسم الكوبونات */
+        .coupon-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #232330;
+        }
+
+        .coupon-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .coupon-input {
+            flex-grow: 1;
+            background-color: var(--bg-input);
+            border: 1px solid #323242;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .btn-coupon {
+            background-color: #323242;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-coupon:hover {
+            background-color: #424257;
+        }
+
+        .coupon-msg {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* ملخص الحساب وإرسال الطلب */
+        .cart-summary {
+            margin-top: 20px;
+            background-color: var(--bg-input);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
             margin-bottom: 8px;
         }
 
-        .owner-id {
-            color: #4a5568;
-            font-size: 0.85rem;
+        .summary-row.total {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--success);
+            border-top: 1px solid #323242;
+            padding-top: 8px;
             margin-top: 8px;
-            background: rgba(0,0,0,0.2);
-            padding: 4px 12px;
-            border-radius: 12px;
-            display: inline-block;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-checkout:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 20px;
+            margin-top: 40px;
         }
     </style>
 </head>
 <body>
 
-    <!-- 📌 القائمة العلوية الثابتة والناعمة -->
-    <nav class="navbar">
-        <button class="nav-btn active" onclick="switchSection('home-sec', this)">الرئيسية</button>
-        <button class="nav-btn" onclick="switchSection('laws-sec', this)">القوانين</button>
-        <button class="nav-btn" onclick="switchSection('apply-sec', this)">تقديم الوظائف</button>
-        <button class="nav-btn" onclick="switchSection('owner-sec', this)">الأونر</button>
-    </nav>
+    <header>
+        <div class="store-logo">📦</div> <h1>مَتجر نِفر الاحترافي</h1>
+        <p>سكربتات، حزم تطوير، واشتراكات حصرية بأفضل الأسعار</p>
+    </header>
 
-    <div class="container">
-
-        <!-- 🏢 1. قسم الرئيسية (أزرار تواصل صحيحة ومضبوطة) -->
-        <div id="home-sec" class="section active-sec">
-            <h1>بوابة السيرفر الموحدة</h1>
-            <p class="subtitle">المنصة الرسمية المخصصة للقوانين والتقديمات</p>
+    <div class="main-layout">
+        
+        <main class="products-grid">
             
-            <div class="social-grid">
-                <!-- ديسكورد يفتح ديسكورد -->
-                <a href="https://discord.gg/DJnwp5qEwX" target="_blank" class="social-card social-discord">
-                    <span class="icon-lg">💬</span>
-                    <span style="color: #727eff;">انضم إلينا على الديسكورد</span>
-                </a>
-                <!-- تيك توك يفتح تيك توك حسابك -->
-                <a href="https://www.tiktok.com/@nothmself" target="_blank" class="social-card social-tiktok">
-                    <span class="icon-lg">🎵</span>
-                    <span style="color: #25F4EE;">تابعنا على حساب التيك توك</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 📜 2. قسم القوانين مع الـ 3 أزرار الفرعية -->
-        <div id="laws-sec" class="section">
-            <h1>لوائح الدستور والأنظمة</h1>
-            <p class="subtitle">اختر القطاع لقراءة شروطه وقوانينه</p>
-
-            <div class="sub-buttons-grid">
-                <button class="btn-sub btn-police" onclick="showInnerContent('law-police', this)">🚔 قوانين الشرطة</button>
-                <button class="btn-sub btn-medic" onclick="showInnerContent('law-medic', this)">🚑 قوانين الإسعاف</button>
-                <button class="btn-sub btn-air" onclick="showInnerContent('law-air', this)">🦅 قوانين القوات الجوية</button>
-            </div>
-
-            <div id="law-police" class="inner-content law-contents">
-                <h4 style="color:#3182ce; margin-bottom:12px;">قوانين قطاع الشرطة:</h4>
-                <ul class="laws-list">
-                    <li>الالتزام التام بالتعليمات الصادرة من الرتب العليا والعمل بروح الفريق.</li>
-                    <li>يمنع منعاً باتاً استخدام الصلاحيات العسكرية لأغراض شخصية.</li>
-                </ul>
-            </div>
-
-            <div id="law-medic" class="inner-content law-contents">
-                <h4 style="color:#e53e3e; margin-bottom:12px;">قوانين قطاع الإسعاف:</h4>
-                <ul class="laws-list">
-                    <li>الاستجابة لجميع البلاغات الطبية في المدينة بأسرع وقت ممكن.</li>
-                    <li>المحافظة على سلامة المصابين وتقديم الدعم الطبي دون أي تفرقة.</li>
-                </ul>
-            </div>
-
-            <div id="law-air" class="inner-content law-contents">
-                <h4 style="color:#dd6b20; margin-bottom:12px;">قوانين القوات الجوية:</h4>
-                <ul class="laws-list">
-                    <li>عدم الإقلاع بأي مركبة جوية بدون تصريح أمني مباشر وموثق.</li>
-                    <li>تأمين الأجواء العامة وحماية حدود وممتلكات السيرفر بانتظام.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- 📝 3. قسم تقديم الوظائف الموزع والذكي -->
-        <div id="apply-sec" class="section">
-            <h1>طلبات الانضمام الإلكترونية</h1>
-            <p class="subtitle">اختر السلك الوظيفي لفتح استمارة التقديم الرسمية</p>
-
-            <div class="sub-buttons-grid">
-                <button class="btn-sub btn-police" onclick="openApplyForm('الشرطة', this)">🚔 تقديم الشرطة</button>
-                <button class="btn-sub btn-medic" onclick="openApplyForm('الإسعاف', this)">🚑 تقديم الإسعاف</button>
-                <button class="btn-sub btn-air" onclick="openApplyForm('القوات الجوية', this)">🦅 تقديم القوات الجوية</button>
-            </div>
-
-            <div id="applyFormContainer" class="inner-content">
-                <h3 id="formTitle" style="margin-bottom:25px; text-align:center; color:#ffffff;">استمارة التقديم</h3>
-                
-                <form id="robloxForm" onsubmit="submitRobloxApplication(event)">
-                    <div class="form-group">
-                        <label>السؤال 1: اسمك الحقيقي الكامل</label>
-                        <input type="text" id="pName" required placeholder="اكتب اسمك الحقيقي">
-                    </div>
-                    <div class="form-group">
-                        <label>السؤال 2: عمرك الحقيقي</label>
-                        <input type="number" id="pAge" required placeholder="اكتب عمرك الحالي">
-                    </div>
-                    <div class="form-group">
-                        <label>السؤال 3: سبب تقديمك</label>
-                        <input type="text" id="pReason" required placeholder="لماذا تود الانضمام إلينا؟">
-                    </div>
-                    <div class="form-group">
-                        <label>السؤال 4: جنسك</label>
-                        <select id="pGender" required>
-                            <option value="ذكر">ذكر</option>
-                            <option value="أنثى">أنثى</option>
+            <div class="product-card" id="p1">
+                <div class="product-img-container">
+                    <span style="font-size: 40px;">🔥</span>
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">منيو سيارات FiveM الاحترافي</h3>
+                    <p class="product-desc">قائمة متكاملة للتعديل على السيارات ورسبنتها داخل اللعبة، خفيفة وبدون دروب فريم.</p>
+                    
+                    <div class="product-options">
+                        <label>اختر مدة الاشتراك:</label>
+                        <select class="option-select" onchange="updatePrice('p1', this)">
+                            <option value="شهر" data-price="50">اشتراك لمدة شهر - 50 ر.س</option>
+                            <option value="سنة" data-price="250">اشتراك لمدة سنة - 250 ر.س</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>السؤال 5: من أين (مكان إقامتك)؟</label>
-                        <input type="text" id="pLoc" required placeholder="البلد / المدينة">
+
+                    <div class="price-display"><span class="price-val">50</span> ر.س</div>
+                    <button class="btn-add-cart" onclick="addToCart('منيو سيارات FiveM', 'p1')">إضافة للسلة</button>
+                </div>
+            </div>
+
+            <div class="product-card" id="p2">
+                <div class="product-img-container">
+                    <span style="font-size: 40px;">🎮</span>
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">أداة ماكرو الحركة المحترف (C#)</h3>
+                    <p class="product-desc">أداة ذكية لتسجيل ومحاكاة الأزرار بسرعة فائقة مخصصة للألعاب والمهام المتكررة.</p>
+                    
+                    <div class="product-options">
+                        <label>اختر نوع الترخيص:</label>
+                        <select class="option-select" onchange="updatePrice('p2', this)">
+                            <option value="شهر" data-price="35">ترخيص لمدة شهر - 35 ر.س</option>
+                            <option value="سنة" data-price="120">ترخيص لمدة سنة - 120 ر.س</option>
+                        </select>
                     </div>
 
-                    <button type="submit" class="btn-submit">إرسال استمارة التقديم</button>
-                    <div id="status" class="status-msg"></div>
-                </form>
+                    <div class="price-display"><span class="price-val">35</span> ر.س</div>
+                    <button class="btn-add-cart" onclick="addToCart('ماكرو الحركة المحترف', 'p2')">إضافة للسلة</button>
+                </div>
             </div>
-        </div>
 
-        <!-- 👑 4. قسم الأونر (تم تصحيحه بالكامل لإظهار البروفايل الحقيقي بدون لخبطة) -->
-        <div id="owner-sec" class="section">
-            <h1>مؤسس السيرفر</h1>
-            <p class="subtitle">صاحب المنظومة وصلاحيات الإدارة العليا</p>
+            <div class="product-card" id="p3">
+                <div class="product-img-container">
+                    <span style="font-size: 40px;">🌐</span>
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">تصميم موقع نظام توظيف متكامل</h3>
+                    <p class="product-desc">صفحة توظيف عسكرية أو مجتمعية متطورة مربوطة بـ Discord Webhook لإرسال التقديمات فوراً.</p>
+                    
+                    <div class="product-options">
+                        <label>خيارات الدعم والتحديثات:</label>
+                        <select class="option-select" onchange="updatePrice('p3', this)">
+                            <option value="شهر" data-price="100">دعم وتحديثات لمدة شهر - 100 ر.س</option>
+                            <option value="سنة" data-price="400">دعم وتحديثات لمدة سنة - 400 ر.س</option>
+                        </select>
+                    </div>
 
-            <div class="owner-card">
-                <!-- إفتار وصورة الأونر من ديسكورد بشكل فخم وبلور ناعم -->
-                <img class="owner-avatar" src="https://images.discordapp.net/avatars/1239625424112320567/a_0946b53a067a9159937b2d5a32b2104a.png?size=256" onerror="this.src='https://i.imgur.com/W2S7v7S.png'" alt="Owner Avatar">
-                <div class="owner-role">👑 FOUNDER / الأونر</div>
-                <h3 style="color:#ffffff; font-size:1.6rem; margin-top:5px;">NOTHMSELF</h3>
-                <span class="owner-id">ID: 1239625424112320567</span>
+                    <div class="price-display"><span class="price-val">100</span> ر.س</div>
+                    <button class="btn-add-cart" onclick="addToCart('موقع نظام توظيف متكامل', 'p3')">إضافة للسلة</button>
+                </div>
             </div>
-        </div>
+
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-title">
+                <span>سلّة المشتريات 🛒</span>
+                <span id="cart-count" style="background: var(--accent); font-size: 12px; padding: 2px 8px; border-radius: 10px;">0</span>
+            </div>
+
+            <div class="cart-items" id="cart-items-container">
+                <p style="text-align: center; color: var(--text-muted); padding: 20px;" id="empty-cart-msg">السلة فارغة حالياً</p>
+            </div>
+
+            <div class="coupon-section">
+                <label style="font-size: 13px; color: var(--text-muted);">هل لديك كوبون خصم؟</label>
+                <div class="coupon-input-group">
+                    <input type="text" id="coupon-code" class="coupon-input" placeholder="أدخل الكوبون هنا...">
+                    <button class="btn-coupon" onclick="applyCoupon()">تطبيق</button>
+                </div>
+                <div id="coupon-message" class="coupon-msg"></div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>المجموع الفرعي:</span>
+                    <span><span id="subtotal-val">0</span> ر.س</span>
+                </div>
+                <div class="summary-row" id="discount-row" style="display: none; color: var(--accent);">
+                    <span>الخصم:</span>
+                    <span>-<span id="discount-val">0</span> ر.س</span>
+                </div>
+                <div class="summary-row total">
+                    <span>الإجمالي النهائي:</span>
+                    <span><span id="total-val">0</span> ر.س</span>
+                </div>
+            </div>
+
+            <button class="btn-checkout" onclick="checkoutWhatsApp()">تأكيد الطلب عبر الواتساب 💬</button>
+        </aside>
 
     </div>
 
+    <footer>
+        <p>&copy; 2026 متجر نِفر. جميع الحقوق محفوظة.</p>
+    </footer>
+
     <script>
-        let selectedSector = "";
+        let cart = [];
+        let discountPercent = 0;
+        
+        // !!! ضع رقم جوالك الحقيقي هنا بدلاً من هذا الرقم !!!
+        const MY_WHATSAPP = "966500000000"; 
 
-        // تبديل الأقسام الرئيسية بسلاسة (Smooth Navigation)
-        function switchSection(secId, btn) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active-sec'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        // لتحديث السعر عند تغيير القائمة المنسدلة (شهر/سنة)
+        function updatePrice(productId, selectElement) {
+            const selectedOption = selectElement.options[selectElement.selectedIndex];
+            const newPrice = selectedOption.getAttribute('data-price');
+            document.querySelector(`#${productId} .price-val`).innerText = newPrice;
+        }
+
+        // إضافة العناصر للسلة
+        function addToCart(productName, cardId) {
+            const card = document.getElementById(cardId);
+            const selectElement = card.querySelector('.option-select');
+            const duration = selectElement.value;
+            const price = parseFloat(card.querySelector('.price-val').innerText);
+
+            const itemKey = productName + " (" + duration + ")";
+            const existingItem = cart.find(item => item.key === itemKey);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: productName,
+                    duration: duration,
+                    price: price,
+                    qty: 1
+                });
+            }
+            renderCart();
+        }
+
+        // حذف عنصر من السلة
+        function removeFromCart(itemKey) {
+            cart = cart.filter(item => item.key !== itemKey);
+            renderCart();
+        }
+
+        // تحديث وعرض السلة والمجاميع الفاتورة
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const cartCount = document.getElementById('cart-count');
             
-            document.getElementById(secId).classList.add('active-sec');
-            btn.classList.add('active');
-        }
-
-        // تبديل محتوى القوانين الداخلي
-        function showInnerContent(contentId, btn) {
-            document.querySelectorAll('.law-contents').forEach(c => c.style.display = 'none');
-            document.querySelectorAll('#laws-sec .btn-sub').forEach(b => b.classList.remove('active-sub'));
+            container.innerHTML = "";
             
-            document.getElementById(contentId).style.display = 'block';
-            btn.classList.add('active-sub');
-        }
-
-        // فتح فورم التقديم المناسب وتجهيزه
-        function openApplyForm(sectorName, btn) {
-            selectedSector = sectorName;
-            document.querySelectorAll('#apply-sec .btn-sub').forEach(b => b.classList.remove('active-sub'));
-            btn.classList.add('active-sub');
-
-            document.getElementById('applyFormContainer').style.display = 'block';
-            document.getElementById('formTitle').innerText = "📋 تقديم على جهاز [" + sectorName + "]";
-            document.getElementById('status').innerText = "";
-            document.getElementById("robloxForm").reset();
-        }
-
-        // إرسال البيانات للويب هوكس الصحيحة بدون تداخل أو تضارب
-        function submitRobloxApplication(event) {
-            event.preventDefault();
-
-            const statusDiv = document.getElementById("status");
-            statusDiv.style.color = "#a0aec0";
-            statusDiv.innerText = "جاري إرسال طلبك المشفر... ⏳";
-
-            let webhookUrl = "";
-            let embedColor = 0;
-
-            // الفرز الدقيق بناءً على طلبك
-            if (selectedSector === "الشرطة") {
-                webhookUrl = "https://canary.discord.com/api/webhooks/1515348310628634734/0HQsoivRj9dWBGe4Moy6BfyqzyIsEWZvosYTHd9_cD_VYIFTLcA14mVHRLrKJGmUL3Vt";
-                embedColor = 3244750; 
-            } else if (selectedSector === "الإسعاف") {
-                webhookUrl = "https://canary.discord.com/api/webhooks/1515363244280254727/pH2UL5n7OH4e8r2SkYiL75kPJcAkpy-uGSx2zvaY3qKy3sWzB3lLicMC1ReeTKMyEo4u";
-                embedColor = 15024190; 
-            } else if (selectedSector === "القوات الجوية") {
-                webhookUrl = "https://canary.discord.com/api/webhooks/1515363350660251759/u_AUAt3z8Yz3d1Zwqx2J85miToCLBQ1xMwDU_x0_NlDhpQ9mva57QuOQP7kAgyRKdFYM";
-                embedColor = 14510880; 
+            if (cart.length === 0) {
+                emptyMsg.style.display = "block";
+                container.appendChild(emptyMsg);
+                cartCount.innerText = "0";
+                document.getElementById('subtotal-val').innerText = "0";
+                document.getElementById('total-val').innerText = "0";
+                document.getElementById('discount-row').style.display = "none";
+                return;
             }
 
-            const name = document.getElementById("pName").value;
-            const age = document.getElementById("pAge").value;
-            const reason = document.getElementById("pReason").value;
-            const gender = document.getElementById("pGender").value;
-            const loc = document.getElementById("pLoc").value;
+            emptyMsg.style.display = "none";
+            let subtotal = 0;
+            let totalQty = 0;
 
-            const discordPayload = {
-                username: "بوابة توظيف روبلوكس",
-                avatar_url: "https://i.imgur.com/W2S7v7S.png",
-                embeds: [{
-                    title: "📥 طلب انضمام جديد: " + selectedSector,
-                    color: embedColor,
-                    fields: [
-                        { name: "👤 الاسم الحقيقي:", value: name, inline: true },
-                        { name: "📅 العمر:", value: age + " سنة", inline: true },
-                        { name: "🌍 الجنس:", value: gender, inline: true },
-                        { name: "📍 مكان الإقامة:", value: loc, inline: true },
-                        { name: "📝 سبب التقديم:", value: reason, inline: false }
-                    ],
-                    footer: { text: "تاريخ الإرسال الفوري • " + new Date().toLocaleString('ar-EG') }
-                }]
-            };
+            cart.forEach(item => {
+                subtotal += (item.price * item.qty);
+                totalQty += item.qty;
 
-            fetch(webhookUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(discordPayload)
-            })
-            .then(response => {
-                if(response.ok) {
-                    statusDiv.style.color = "#48bb78";
-                    statusDiv.innerText = "✅ تم إرسال ملفك الإلكتروني بنجاح لقطاع " + selectedSector;
-                    document.getElementById("robloxForm").reset();
-                } else {
-                    statusDiv.style.color = "#f56565";
-                    statusDiv.innerText = "❌ حدث خطأ، يرجى التحقق من إعدادات الويب هوك.";
-                }
-            })
-            .catch(error => {
-                statusDiv.style.color = "#f56565";
-                statusDiv.innerText = "❌ انقطع الاتصال، عاود المحاولة لاحقاً.";
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>المدة: ${item.duration} | العدد: ${item.qty}</p>
+                    </div>
+                    <div style="text-align: left;">
+                        <div style="font-weight: bold; margin-bottom: 4px;">${item.price * item.qty} ر.س</div>
+                        <button class="btn-remove" onclick="removeFromCart('${item.key}')">حذف</button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
             });
+
+            cartCount.innerText = totalQty;
+            
+            let discountAmount = subtotal * (discountPercent / 100);
+            let finalTotal = subtotal - discountAmount;
+
+            document.getElementById('subtotal-val').innerText = subtotal.toFixed(2);
+            
+            if (discountPercent > 0) {
+                document.getElementById('discount-row').style.display = "flex";
+                document.getElementById('discount-val').innerText = discountAmount.toFixed(2);
+            } else {
+                document.getElementById('discount-row').style.display = "none";
+            }
+            
+            document.getElementById('total-val').innerText = finalTotal.toFixed(2);
+        }
+
+        // الكوبونات المبرمجة داخل المتجر
+        function applyCoupon() {
+            const code = document.getElementById('coupon-code').value.trim().toUpperCase();
+            const msgElement = document.getElementById('coupon-message');
+
+            if (code === "NEVER10") {
+                discountPercent = 10;
+                msgElement.style.color = "var(--success)";
+                msgElement.innerText = "تم تطبيق الكوبون! خصم 10%";
+            } else if (code === "SAUDI50") {
+                discountPercent = 50;
+                msgElement.style.color = "var(--success)";
+                msgElement.innerText = "كوبون قوي! تم تطبيق خصم 50%";
+            } else {
+                discountPercent = 0;
+                msgElement.style.color = "var(--accent)";
+                msgElement.innerText = "الكوبون غير صحيح أو منتهي.";
+            }
+            renderCart();
+        }
+
+        // تجهيز الفاتورة بالكامل وإرسالها للواتساب
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("سلتك فارغة! أضف بعض المنتجات أولاً.");
+                return;
+            }
+
+            let message = "أهلاً ومرحباً متجر نِفر، أريد طلب المنتجات التالية:\\n\\n";
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}*\\n`;
+                message += `   - المدة: ${item.duration}\\n`;
+                message += `   - الكمية: ${item.qty}\\n`;
+                message += `   - السعر: ${item.price * item.qty} ر.س\\n\\n`;
+            });
+
+            const subtotal = document.getElementById('subtotal-val').innerText;
+            const total = document.getElementById('total-val').innerText;
+
+            message += `-------------------------\\n`;
+            message += `*المجموع الفرعي:* ${subtotal} ر.س\\n`;
+            if (discountPercent > 0) {
+                const discount = document.getElementById('discount-val').innerText;
+                message += `*الخصم المُطبق:* -${discount} ر.س (${discountPercent}%)\\n`;
+            }
+            message += `*الإجمالي النهائي:* ${total} ر.س\\n\\n`;
+            message += "يرجى تزويدي بطرق الدفع المتاحة لتأكيد الطلب.";
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${MY_WHATSAPP}?text=${encodedMessage}`, '_blank');
         }
     </script>
 </body>
