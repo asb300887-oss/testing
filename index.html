@@ -3,609 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر نِفر الاحترافي</title>
+    <title>الموقع الرئيسي</title>
     <style>
-        :root {
-            --bg-main: #0f0f12;
-            --bg-card: #16161e;
-            --bg-input: #1e1e26;
-            --accent: #ff4757;
-            --accent-hover: #e84118;
-            --text-main: #ffffff;
-            --text-muted: #a4b0be;
-            --success: #2ed573;
-        }
-
+        /* تصفير الهوامش وخلفية مريحة للعين */
         * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            padding-bottom: 60px;
-        }
-
-        /* الهيدر والشعار */
-        header {
-            background-color: var(--bg-card);
-            padding: 30px 20px;
-            text-align: center;
-            border-bottom: 2px solid var(--accent);
-        }
-
-        .store-logo {
-            width: 90px;
-            height: 90px;
-            background-color: var(--bg-input);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
+            height: 100vh;
+            display: flex;
             justify-content: center;
-            font-size: 32px;
-            margin-bottom: 15px;
-            border: 2px solid var(--accent);
-            color: var(--accent);
-        }
-
-        header h1 {
-            font-size: 26px;
-            color: var(--text-main);
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* التقسيم الأساسي للموقع */
-        .main-layout {
-            max-width: 1300px;
-            margin: 40px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 1fr 350px;
-            gap: 30px;
-        }
-
-        @media (max-width: 900px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* شبكة المنتجات */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card {
-            background-color: var(--bg-card);
-            border-radius: 14px;
+            align-items: center;
+            /* خلفية متدرجة خفيفة لتبين جمال تأثير البلور */
+            background: linear-gradient(135deg, #2c3e50, #0f2027);
             overflow: hidden;
-            border: 1px solid #232330;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            display: flex;
-            flex-direction: column;
         }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-        }
-
-        .product-img-container {
-            width: 100%;
-            height: 200px;
-            background-color: #232330;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .product-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .product-details {
+        /* الواجهة الرمادية مع تأثير البلور */
+        .main-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200_px;
+            height: 80vh;
+            background: rgba(128, 128, 128, 0.25); /* لون رمادي شفاف */
+            backdrop-filter: blur(15px); /* تأثير البلور (المستهدف) */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
             padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
+            
+            /* حركة دخول سلسة عند فتح الموقع */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInEase 1s ease-out forwards;
         }
 
-        .product-title {
-            font-size: 19px;
-            margin-bottom: 8px;
-        }
-
-        .product-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        /* خيارات الاشتراك والمدة داخل المنتج */
-        .product-options {
-            background-color: var(--bg-input);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .product-options label {
-            display: block;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .option-select {
+        /* شريط التنقل العلوي */
+        .navbar {
             width: 100%;
-            background-color: var(--bg-card);
-            color: white;
-            border: 1px solid #323242;
-            padding: 8px;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-            cursor: pointer;
-        }
-
-        .price-display {
-            font-size: 20px;
-            color: var(--success);
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .btn-add-cart {
-            width: 100%;
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            transition: background 0.2s;
-            margin-top: auto;
-        }
-
-        .btn-add-cart:hover {
-            background-color: var(--accent-hover);
-        }
-
-        /* السلة والكوبونات */
-        .sidebar {
-            background-color: var(--bg-card);
-            border-radius: 14px;
-            padding: 20px;
-            border: 1px solid #232330;
-            height: fit-content;
-        }
-
-        .sidebar-title {
-            font-size: 18px;
-            border-bottom: 1px solid #232330;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            justify-content: flex-start;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .cart-items {
-            max-height: 300px;
-            overflow-y: auto;
-            margin-bottom: 20px;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #1e1e26;
-            font-size: 13px;
-        }
-
-        .cart-item-info h4 {
-            font-size: 14px;
-            margin-bottom: 3px;
-        }
-
-        .cart-item-info p {
-            color: var(--text-muted);
-            font-size: 12px;
-        }
-
-        .btn-remove {
-            background: none;
-            border: none;
-            color: var(--accent);
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        /* قسم الكوبونات */
-        .coupon-section {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid #232330;
-        }
-
-        .coupon-input-group {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .coupon-input {
-            flex-grow: 1;
-            background-color: var(--bg-input);
-            border: 1px solid #323242;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .btn-coupon {
-            background-color: #323242;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .btn-coupon:hover {
-            background-color: #424257;
-        }
-
-        .coupon-msg {
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        /* ملخص الحساب وإرسال الطلب */
-        .cart-summary {
-            margin-top: 20px;
-            background-color: var(--bg-input);
-            padding: 15px;
-            border-radius: 8px;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .summary-row.total {
+        /* زر الرئيسية */
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 25px;
             font-size: 16px;
-            font-weight: bold;
-            color: var(--success);
-            border-top: 1px solid #323242;
-            padding-top: 8px;
-            margin-top: 8px;
-        }
-
-        .btn-checkout {
-            width: 100%;
-            background-color: var(--success);
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
             cursor: pointer;
-            margin-top: 15px;
-            transition: opacity 0.2s;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
         }
 
-        .btn-checkout:hover {
-            opacity: 0.9;
+        /* تأثير عند تمرير الماوس فوق الزر أو الضغط عليه */
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
         }
 
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 13px;
-            padding: 20px;
-            margin-top: 40px;
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* أنيميشن الدخول السلس */
+        @keyframes fadeInEase {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="store-logo">📦</div> <h1>مَتجر نِفر الاحترافي</h1>
-        <p>سكربتات، حزم تطوير، واشتراكات حصرية بأفضل الأسعار</p>
-    </header>
-
-    <div class="main-layout">
+    <div class="main-container">
         
-        <main class="products-grid">
-            
-            <div class="product-card" id="p1">
-                <div class="product-img-container">
-                    <span style="font-size: 40px;">🔥</span>
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">منيو سيارات FiveM الاحترافي</h3>
-                    <p class="product-desc">قائمة متكاملة للتعديل على السيارات ورسبنتها داخل اللعبة، خفيفة وبدون دروب فريم.</p>
-                    
-                    <div class="product-options">
-                        <label>اختر مدة الاشتراك:</label>
-                        <select class="option-select" onchange="updatePrice('p1', this)">
-                            <option value="شهر" data-price="50">اشتراك لمدة شهر - 50 ر.س</option>
-                            <option value="سنة" data-price="250">اشتراك لمدة سنة - 250 ر.س</option>
-                        </select>
-                    </div>
+        <nav class="navbar">
+            <button class="nav-btn" onclick="goToHome()">الرئيسية</button>
+        </nav>
 
-                    <div class="price-display"><span class="price-val">50</span> ر.س</div>
-                    <button class="btn-add-cart" onclick="addToCart('منيو سيارات FiveM', 'p1')">إضافة للسلة</button>
-                </div>
-            </div>
-
-            <div class="product-card" id="p2">
-                <div class="product-img-container">
-                    <span style="font-size: 40px;">🎮</span>
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">أداة ماكرو الحركة المحترف (C#)</h3>
-                    <p class="product-desc">أداة ذكية لتسجيل ومحاكاة الأزرار بسرعة فائقة مخصصة للألعاب والمهام المتكررة.</p>
-                    
-                    <div class="product-options">
-                        <label>اختر نوع الترخيص:</label>
-                        <select class="option-select" onchange="updatePrice('p2', this)">
-                            <option value="شهر" data-price="35">ترخيص لمدة شهر - 35 ر.س</option>
-                            <option value="سنة" data-price="120">ترخيص لمدة سنة - 120 ر.س</option>
-                        </select>
-                    </div>
-
-                    <div class="price-display"><span class="price-val">35</span> ر.س</div>
-                    <button class="btn-add-cart" onclick="addToCart('ماكرو الحركة المحترف', 'p2')">إضافة للسلة</button>
-                </div>
-            </div>
-
-            <div class="product-card" id="p3">
-                <div class="product-img-container">
-                    <span style="font-size: 40px;">🌐</span>
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">تصميم موقع نظام توظيف متكامل</h3>
-                    <p class="product-desc">صفحة توظيف عسكرية أو مجتمعية متطورة مربوطة بـ Discord Webhook لإرسال التقديمات فوراً.</p>
-                    
-                    <div class="product-options">
-                        <label>خيارات الدعم والتحديثات:</label>
-                        <select class="option-select" onchange="updatePrice('p3', this)">
-                            <option value="شهر" data-price="100">دعم وتحديثات لمدة شهر - 100 ر.س</option>
-                            <option value="سنة" data-price="400">دعم وتحديثات لمدة سنة - 400 ر.س</option>
-                        </select>
-                    </div>
-
-                    <div class="price-display"><span class="price-val">100</span> ر.س</div>
-                    <button class="btn-add-cart" onclick="addToCart('موقع نظام توظيف متكامل', 'p3')">إضافة للسلة</button>
-                </div>
-            </div>
-
-        </main>
-
-        <aside class="sidebar">
-            <div class="sidebar-title">
-                <span>سلّة المشتريات 🛒</span>
-                <span id="cart-count" style="background: var(--accent); font-size: 12px; padding: 2px 8px; border-radius: 10px;">0</span>
-            </div>
-
-            <div class="cart-items" id="cart-items-container">
-                <p style="text-align: center; color: var(--text-muted); padding: 20px;" id="empty-cart-msg">السلة فارغة حالياً</p>
-            </div>
-
-            <div class="coupon-section">
-                <label style="font-size: 13px; color: var(--text-muted);">هل لديك كوبون خصم؟</label>
-                <div class="coupon-input-group">
-                    <input type="text" id="coupon-code" class="coupon-input" placeholder="أدخل الكوبون هنا...">
-                    <button class="btn-coupon" onclick="applyCoupon()">تطبيق</button>
-                </div>
-                <div id="coupon-message" class="coupon-msg"></div>
-            </div>
-
-            <div class="cart-summary">
-                <div class="summary-row">
-                    <span>المجموع الفرعي:</span>
-                    <span><span id="subtotal-val">0</span> ر.س</span>
-                </div>
-                <div class="summary-row" id="discount-row" style="display: none; color: var(--accent);">
-                    <span>الخصم:</span>
-                    <span>-<span id="discount-val">0</span> ر.س</span>
-                </div>
-                <div class="summary-row total">
-                    <span>الإجمالي النهائي:</span>
-                    <span><span id="total-val">0</span> ر.س</span>
-                </div>
-            </div>
-
-            <button class="btn-checkout" onclick="checkoutWhatsApp()">تأكيد الطلب عبر الواتساب 💬</button>
-        </aside>
-
-    </div>
-
-    <footer>
-        <p>&copy; 2026 متجر نِفر. جميع الحقوق محفوظة.</p>
-    </footer>
+        </div>
 
     <script>
-        let cart = [];
-        let discountPercent = 0;
-        
-        // !!! ضع رقم جوالك الحقيقي هنا بدلاً من هذا الرقم !!!
-        const MY_WHATSAPP = "966500000000"; 
-
-        // لتحديث السعر عند تغيير القائمة المنسدلة (شهر/سنة)
-        function updatePrice(productId, selectElement) {
-            const selectedOption = selectElement.options[selectElement.selectedIndex];
-            const newPrice = selectedOption.getAttribute('data-price');
-            document.querySelector(`#${productId} .price-val`).innerText = newPrice;
-        }
-
-        // إضافة العناصر للسلة
-        function addToCart(productName, cardId) {
-            const card = document.getElementById(cardId);
-            const selectElement = card.querySelector('.option-select');
-            const duration = selectElement.value;
-            const price = parseFloat(card.querySelector('.price-val').innerText);
-
-            const itemKey = productName + " (" + duration + ")";
-            const existingItem = cart.find(item => item.key === itemKey);
-
-            if (existingItem) {
-                existingItem.qty += 1;
-            } else {
-                cart.push({
-                    key: itemKey,
-                    name: productName,
-                    duration: duration,
-                    price: price,
-                    qty: 1
-                });
-            }
-            renderCart();
-        }
-
-        // حذف عنصر من السلة
-        function removeFromCart(itemKey) {
-            cart = cart.filter(item => item.key !== itemKey);
-            renderCart();
-        }
-
-        // تحديث وعرض السلة والمجاميع الفاتورة
-        function renderCart() {
-            const container = document.getElementById('cart-items-container');
-            const emptyMsg = document.getElementById('empty-cart-msg');
-            const cartCount = document.getElementById('cart-count');
-            
-            container.innerHTML = "";
-            
-            if (cart.length === 0) {
-                emptyMsg.style.display = "block";
-                container.appendChild(emptyMsg);
-                cartCount.innerText = "0";
-                document.getElementById('subtotal-val').innerText = "0";
-                document.getElementById('total-val').innerText = "0";
-                document.getElementById('discount-row').style.display = "none";
-                return;
-            }
-
-            emptyMsg.style.display = "none";
-            let subtotal = 0;
-            let totalQty = 0;
-
-            cart.forEach(item => {
-                subtotal += (item.price * item.qty);
-                totalQty += item.qty;
-
-                const itemDiv = document.createElement('div');
-                itemDiv.className = 'cart-item';
-                itemDiv.innerHTML = `
-                    <div class="cart-item-info">
-                        <h4>${item.name}</h4>
-                        <p>المدة: ${item.duration} | العدد: ${item.qty}</p>
-                    </div>
-                    <div style="text-align: left;">
-                        <div style="font-weight: bold; margin-bottom: 4px;">${item.price * item.qty} ر.س</div>
-                        <button class="btn-remove" onclick="removeFromCart('${item.key}')">حذف</button>
-                    </div>
-                `;
-                container.appendChild(itemDiv);
-            });
-
-            cartCount.innerText = totalQty;
-            
-            let discountAmount = subtotal * (discountPercent / 100);
-            let finalTotal = subtotal - discountAmount;
-
-            document.getElementById('subtotal-val').innerText = subtotal.toFixed(2);
-            
-            if (discountPercent > 0) {
-                document.getElementById('discount-row').style.display = "flex";
-                document.getElementById('discount-val').innerText = discountAmount.toFixed(2);
-            } else {
-                document.getElementById('discount-row').style.display = "none";
-            }
-            
-            document.getElementById('total-val').innerText = finalTotal.toFixed(2);
-        }
-
-        // الكوبونات المبرمجة داخل المتجر
-        function applyCoupon() {
-            const code = document.getElementById('coupon-code').value.trim().toUpperCase();
-            const msgElement = document.getElementById('coupon-message');
-
-            if (code === "NEVER10") {
-                discountPercent = 10;
-                msgElement.style.color = "var(--success)";
-                msgElement.innerText = "تم تطبيق الكوبون! خصم 10%";
-            } else if (code === "SAUDI50") {
-                discountPercent = 50;
-                msgElement.style.color = "var(--success)";
-                msgElement.innerText = "كوبون قوي! تم تطبيق خصم 50%";
-            } else {
-                discountPercent = 0;
-                msgElement.style.color = "var(--accent)";
-                msgElement.innerText = "الكوبون غير صحيح أو منتهي.";
-            }
-            renderCart();
-        }
-
-        // تجهيز الفاتورة بالكامل وإرسالها للواتساب
-        function checkoutWhatsApp() {
-            if (cart.length === 0) {
-                alert("سلتك فارغة! أضف بعض المنتجات أولاً.");
-                return;
-            }
-
-            let message = "أهلاً ومرحباً متجر نِفر، أريد طلب المنتجات التالية:\\n\\n";
-            
-            cart.forEach((item, index) => {
-                message += `${index + 1}. *${item.name}*\\n`;
-                message += `   - المدة: ${item.duration}\\n`;
-                message += `   - الكمية: ${item.qty}\\n`;
-                message += `   - السعر: ${item.price * item.qty} ر.س\\n\\n`;
-            });
-
-            const subtotal = document.getElementById('subtotal-val').innerText;
-            const total = document.getElementById('total-val').innerText;
-
-            message += `-------------------------\\n`;
-            message += `*المجموع الفرعي:* ${subtotal} ر.س\\n`;
-            if (discountPercent > 0) {
-                const discount = document.getElementById('discount-val').innerText;
-                message += `*الخصم المُطبق:* -${discount} ر.س (${discountPercent}%)\\n`;
-            }
-            message += `*الإجمالي النهائي:* ${total} ر.س\\n\\n`;
-            message += "يرجى تزويدي بطرق الدفع المتاحة لتأكيد الطلب.";
-
-            const encodedMessage = encodeURIComponent(message);
-            window.open(`https://wa.me/${MY_WHATSAPP}?text=${encodedMessage}`, '_blank');
+        // دالة الزر (جاهزة لكي تضع فيها أي أمر تريده مستقبلاً)
+        function goToHome() {
+            console.log("تم الضغط على زر الرئيسية");
+            // مثال: لإعادة تحميل الصفحة بسلاسة
+            // location.reload();
         }
     </script>
 </body>
